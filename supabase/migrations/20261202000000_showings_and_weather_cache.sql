@@ -50,3 +50,9 @@ alter table public.showings      enable row level security;
 
 revoke all on public.weather_cache from anon, authenticated;
 revoke all on public.showings      from anon, authenticated;
+
+-- The app's server-only key (service_role) needs full access. Granted explicitly so this
+-- works even on projects created with "automatically expose new tables" turned off.
+grant usage on schema public to service_role;
+grant all on public.weather_cache to service_role;
+grant all on public.showings      to service_role;
