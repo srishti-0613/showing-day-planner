@@ -61,6 +61,11 @@ export interface DayPlan {
   /** "Today", "Tomorrow", "Sat, Dec 6" */
   label: string;
   weather: DayWeather;
+  /**
+   * Weather during showing hours (10 AM – 6 PM) only. Open-Meteo's daily values cover
+   * the full 24 h, so overnight rain would make a dry afternoon look like a wet day.
+   */
+  daytime: DaytimeSummary;
   /** Upcoming slots in time order */
   slots: SlotPlan[];
   best: SlotPlan;
@@ -69,6 +74,28 @@ export interface DayPlan {
   reason: string;
   /** 1 = best day of the week */
   rank: number;
+}
+
+export interface DaytimeSummary {
+  tempHigh: number;
+  tempLow: number;
+  precipProbabilityMax: number;
+  windGustsMax: number;
+  weatherCode: number;
+}
+
+export function summarizeDaytime(forecast: Forecast, date: string): DaytimeSummary | null {
+  const first = SLOTS[0].start;
+  const last = SLOTS[SLOTS.length - 1].end;
+  const hours = hoursInSlot(forecast, date, first, last);
+  if (hours.length === 0) return null;
+  return {
+    tempHigh: Math.round(max(hours.map((h) => h.temperature))),
+    tempLow: Math.round(Math.min(...hours.map((h) => h.temperature))),
+    precipProbabilityMax: Math.round(max(hours.map((h) => h.precipProbability))),
+    windGustsMax: Math.round(max(hours.map((h) => h.windGusts))),
+    weatherCode: worstCode(hours.map((h) => h.weatherCode)),
+  };
 }
 
 export interface WeekPlan {
@@ -254,6 +281,7 @@ export function buildWeekPlan(forecast: Forecast, now: LocalNow, maxDays = 7): W
       date: day.date,
       label: friendlyDate(day.date, now.date),
       weather: day,
+      daytime: summarizeDaytime(forecast, day.date)!,
       slots,
       best,
       score,

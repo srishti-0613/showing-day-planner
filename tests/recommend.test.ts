@@ -132,6 +132,15 @@ describe('buildWeekPlan', () => {
     expect(plan.days.map((d) => d.rank).sort()).toEqual([1, 2, 3, 4, 5, 6, 7]);
   });
 
+  it('summarises a day using showing hours only, so overnight rain does not make a dry afternoon look wet', () => {
+    const plan = buildWeekPlan(
+      forecast(D, 8, (date, h) => (date === D && h < 6 ? { precipProbability: 95, weatherCode: 63 } : {})),
+      { date: D, hour: 7 },
+    );
+    expect(plan.days[0].daytime.precipProbabilityMax).toBe(0);
+    expect(plan.days[0].rating).toBe('great');
+  });
+
   it('breaks ties in favour of the sooner slot', () => {
     const plan = buildWeekPlan(forecast(D, 8), { date: D, hour: 7 });
     expect(plan.topSlots[0]).toMatchObject({ date: D, start: 10 });

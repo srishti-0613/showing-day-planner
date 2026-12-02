@@ -93,7 +93,7 @@ function TopPicks({ slots, today, onBook }: { slots: SlotPlan[]; today: string; 
 
 function DayCard({ day, showRank, onBook }: { day: DayPlan; showRank: boolean; onBook: (s: BookTarget) => void }) {
   const [open, setOpen] = useState(day.rank === 1);
-  const w = day.weather;
+  const w = day.daytime;
   const weather = describeWeather(w.weatherCode);
   const slots = showRank ? [...day.slots].sort(compareSlots) : day.slots;
 
@@ -119,11 +119,12 @@ function DayCard({ day, showRank, onBook }: { day: DayPlan; showRank: boolean; o
               {weather.label}
             </span>
             <span>
-              {Math.round(w.tempMax)}° / {Math.round(w.tempMin)}°
+              {w.tempLow}°–{w.tempHigh}°C
             </span>
-            <span>💧 {Math.round(w.precipProbabilityMax)}%</span>
-            <span>💨 gusts {Math.round(w.windGustsMax)} km/h</span>
-            <span>🌇 sunset {formatHour(localHourOf(w.sunset))}</span>
+            <span>💧 {w.precipProbabilityMax}% rain</span>
+            <span>💨 gusts {w.windGustsMax} km/h</span>
+            <span>🌇 sunset {formatHour(localHourOf(day.weather.sunset))}</span>
+            <span className="basis-full text-stone-400">10 AM – 6 PM conditions</span>
           </p>
         </div>
         <span aria-hidden className={`mt-1 text-stone-400 transition ${open ? 'rotate-180' : ''}`}>

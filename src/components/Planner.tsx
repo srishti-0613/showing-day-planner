@@ -77,6 +77,11 @@ export function Planner() {
     return () => clearTimeout(t);
   }, [toast]);
 
+  // Keep the selected city pill visible in the horizontally scrolling picker.
+  useEffect(() => {
+    document.querySelector(`[data-city="${city}"]`)?.scrollIntoView({ block: 'nearest', inline: 'center' });
+  }, [city]);
+
   const showingCount = showings.status === 'ready' ? showings.showings.length : null;
 
   return (
@@ -91,6 +96,7 @@ export function Planner() {
         {CITIES.map((c) => (
           <button
             key={c.slug}
+            data-city={c.slug}
             type="button"
             onClick={() => setCity(c.slug)}
             aria-pressed={city === c.slug}
