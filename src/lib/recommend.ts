@@ -100,13 +100,13 @@ function precipitationFactor(hours: HourWeather[]): Factor {
   const kind = snowy ? 'snow' : 'rain';
   const Kind = snowy ? 'Snow' : 'Rain';
 
-  if (codes.some((c) => THUNDER_CODES.has(c))) return { penalty: 60, phrase: 'Thunderstorms likely' };
-  if (codes.some((c) => FREEZING_CODES.has(c))) return { penalty: 60, phrase: 'Freezing rain, icy walkways' };
+  if (codes.some((c) => THUNDER_CODES.has(c))) return { penalty: 70, phrase: 'Thunderstorms likely' };
+  if (codes.some((c) => FREEZING_CODES.has(c))) return { penalty: 70, phrase: 'Freezing rain, icy walkways' };
 
   let factor: Factor;
-  if (total >= 2) factor = { penalty: 45, phrase: `${Kind} expected (${total.toFixed(1)} mm)` };
-  else if (prob >= 70) factor = { penalty: 45, phrase: `${Kind} likely (${prob}%)` };
-  else if (prob >= 40 || total >= 0.5) factor = { penalty: 25, phrase: `${prob}% chance of ${kind}` };
+  if (total >= 2) factor = { penalty: 65, phrase: `${Kind} expected (${total.toFixed(1)} mm)` };
+  else if (prob >= 70) factor = { penalty: 65, phrase: `${Kind} likely (${prob}%)` };
+  else if (prob >= 40 || total >= 0.5) factor = { penalty: 42, phrase: `${prob}% chance of ${kind}` };
   else if (prob >= 20) factor = { penalty: 10, phrase: `Small chance of ${kind} (${prob}%)` };
   else return { penalty: 0, phrase: null };
 
