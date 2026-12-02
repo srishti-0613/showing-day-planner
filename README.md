@@ -2,7 +2,7 @@
 
 Pick a GTA city, see the week ahead, and get a ranked, plain-English recommendation of the best days and times to hold a showing or open house. Agents can save a planned showing, and the app warns the team if its forecast turns bad.
 
-- **Live:** `https://<your-deployment>.vercel.app` (replace after deploying)
+- **Live:** https://showing-day-planner-seven.vercel.app
 - **Stack:** Next.js 16 (TypeScript, App Router) on Vercel, Supabase Postgres, Open-Meteo, Tailwind CSS, Vitest.
 
 ## Run it locally
