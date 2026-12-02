@@ -99,4 +99,4 @@ I used Claude Code to scaffold the app, draft the scoring rules and tests, and b
 
 - **Scoring too gentle on rain.** The first weights rated "90% rain, 4 mm, 55 km/h gusts" and thunderstorms as *Fair*. The tests I wrote from a realtor's point of view failed, so I made rain the dominant factor (−65 for likely rain, −70 for storms or ice).
 - **A day labelled "Great" next to "92% rain".** The day summary used Open-Meteo's 24-hour daily values, so overnight rain made a dry afternoon look wet. Now the summary uses only 10 AM–6 PM data, and there's a test for it.
-- **Next.js 16 specifics.** It computed "today" during render, which the build rejected for the prerendered page under Cache Components. I moved it into the booking interaction. It also left an old-style `export const dynamic` pattern in the routes, which this version no longer supports.
+- **Next.js 16 specifics.** It computed "today" during render, which the build rejected for the prerendered page under Cache Components. I moved it into the booking interaction.
